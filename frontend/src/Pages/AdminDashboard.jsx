@@ -30,7 +30,7 @@ const AdminDashboard = ({ allPatients = [], doctors = [] }) => {
 
         <div className="nav-right">
           <FiBell className="nav-icon" />
-          <div className="nav-avatar">AD</div>
+          {/* <div className="nav-avatar">AD</div> */}
           <button className="nav-logout" onClick={() => navigate("/")}>
             <FiLogOut size={18} />
           </button>

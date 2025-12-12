@@ -1,198 +1,240 @@
 :root {
   --primary: #007bff;
+  --primary-hover: #0056b3;
   --light-blue: #e3f2fd;
-  --gray: #6c757d;
-  --white: #fff;
+  --white: #ffffff;
+  --text-dark: #333333;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --navbar-height: 70px;
 }
 
-/* Global Reset */
-body {
+/* ===== Reset ===== */
+* {
   margin: 0;
-  font-family: "Poppins", sans-serif;
-  background: var(--light-blue);
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* ===== Navbar Styles ===== */
+/* ===== Navbar Container ===== */
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
-  height: 70px;
+  height: var(--navbar-height);
   background: var(--primary);
   color: var(--white);
   display: flex;
   align-items: center;
-  padding: 0 1.2rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  justify-content: space-between;
+  padding: 0 2rem;
+  box-shadow: 0 2px 10px var(--shadow);
   z-index: 1000;
-  box-sizing: border-box;
-  
 }
 
-/* MOBILE TOGGLE — LEFT SIDE */
-.mobile-toggle {
-  display: none;
-  font-size: 32px;
-  color: rgb(255, 255, 255);
-  cursor: pointer;
+/* ===== Left Section (Back/Toggle + Brand) ===== */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-/* MOBILE BACK BUTTON — ALWAYS SHOW IN MOBILE */
+/* Mobile Controls */
+.mobile-toggle,
 .mobile-back {
   display: none;
-  font-size: 30px;
-  color: white;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 28px;
   cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-toggle:hover,
+.mobile-back:hover {
+  opacity: 0.8;
+}
+
+.mobile-back {
+  font-size: 32px;
   font-weight: bold;
 }
 
-/* BRAND */
+/* Brand/Logo */
 .nav-brand {
   display: flex;
   align-items: center;
-  margin-left: 15px;
+  cursor: pointer;
+  user-select: none;
 }
 
 .nav-brand h2 {
-  margin: 0;
   font-size: 1.6rem;
   font-weight: 600;
   color: var(--white);
-  transition: color 0.3s ease;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
 }
 
-.nav-brand h2:hover {
-  color: #cce5ff;
+.nav-brand:hover h2 {
+  opacity: 0.85;
 }
 
-/* MENU */
+/* ===== Navigation Menu ===== */
 .nav-menu {
   list-style: none;
   display: flex;
-  gap: 2rem;
-  margin-left: auto;
+  flex-direction: row;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0;
   padding: 0;
-  
 }
 
 .nav-item {
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 0.6rem 1.2rem;
   border-radius: 8px;
-  transition: background 0.3s, color 0.3s;
-  font-weight: 800;
-  color: rgb(0, 0, 0);
-  font-weight: bold;
-  margin-top: 10px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  color: var(--white);
+  white-space: nowrap;
+  font-size: 1rem;
 }
 
-.nav-item:hover,
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .nav-item.active {
-  background: rgba(196, 241, 206, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
 }
 
-/* ===== Content Wrapper ===== */
+/* ===== Page Content Spacing ===== */
 .page-content {
-  padding-top: 90px;
-  min-height: calc(100vh - 90px);
-  box-sizing: border-box;
+  padding-top: calc(var(--navbar-height) + 20px);
+  min-height: 100vh;
 }
 
-/* =============================== */
-/* 📱 MOBILE RESPONSIVE NAVBAR */
-/* =============================== */
+
+/* ================================================================== */
+/* 🟦 TABLET (768px – 1024px) — Horizontal Menu */
+/* ================================================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .navbar {
+    padding: 0 1.5rem;
+  }
+
+  .nav-brand h2 {
+    font-size: 1.5rem;
+  }
+
+  .nav-menu {
+    gap: 1.2rem;
+  }
+
+  .nav-item {
+    padding: 0.55rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+
+/* ================================================================== */
+/* 📱 MOBILE (0 – 767px) — Hamburger Menu */
+/* ================================================================== */
 @media (max-width: 768px) {
   .navbar {
     height: 60px;
     padding: 0 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    
   }
 
-  .nav-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  /* SHOW BACK BUTTON IN MOBILE */
+  /* Show Mobile Controls */
+  .mobile-toggle,
   .mobile-back {
     display: block;
   }
 
-  /* SHOW toggle button */
-  .mobile-toggle {
-    display: block;
-    font-size: 28px;
-    margin-left: 0;
-    margin-right: 45px;
-  }
-
-  .nav-brand {
-    margin-left: 12px;
-  }
-
   .nav-brand h2 {
-    font-size: 1.35rem;
-    margin: 0;
+    font-size: 1.3rem;
   }
 
-  /* MENU Hidden by default */
+  /* Dropdown Menu */
   .nav-menu {
     position: absolute;
     top: 60px;
     left: 0;
-    right: 0;
     width: 100%;
-    background: var(--primary);
     flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-    padding: 0;
-    height: 0;
-    overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 4px 15px var(--shadow);
     opacity: 0;
     pointer-events: none;
-    transition: 0.2s ease;
-    
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    padding: 0;
+    gap: 0;
   }
 
-  /* When menu opens */
   .nav-menu.open {
     opacity: 1;
     pointer-events: auto;
-    padding: 1rem 0;
-    text-align: start;
-    position: fixed;
-    top: 60px;
-    left: 0;
-    width: 50%; /* FULL WIDTH FIX */
-    height: calc(75vh - 60px);
-    background: rgb(215, 255, 243);
-    z-index: 999;
-    overflow-y: auto;
-    border-radius: 15px;
-    margin-top: 14px;
+    max-height: 400px;
+    padding: 0.5rem 0;
   }
 
+  /* Mobile Menu Items */
   .nav-item {
     width: 100%;
-    padding: 12px 0;
-    font-size: 1.1rem;
+    text-align: left;
+    padding: 1rem 1.5rem;
+    font-size: 1.05rem;
+    color: var(--primary);
+    border-radius: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-item:last-child {
+    border-bottom: none;
+  }
+
+  .nav-item:hover,
+  .nav-item.active {
+    background: var(--light-blue);
+    color: var(--primary-hover);
   }
 }
 
-/* Extra Small Phones (Below 450px) */
+
+/* ================================================================== */
+/* 📱 EXTRA SMALL (Below 450px) */
+/* ================================================================== */
 @media (max-width: 450px) {
-  .nav-brand h2 {
-    font-size: 1.25rem;
+  .navbar {
+    padding: 0 0.75rem;
   }
 
-  .mobile-toggle {
-    font-size: 26px;
+  .nav-left {
+    gap: 0.5rem;
+  }
+
+  .nav-brand h2 {
+    font-size: 1.15rem;
+  }
+
+  .mobile-toggle,
+  .mobile-back {
+    font-size: 24px;
+  }
+
+  .nav-item {
+    padding: 0.9rem 1.25rem;
+    font-size: 1rem;
   }
 }
